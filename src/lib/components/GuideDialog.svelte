@@ -6,7 +6,7 @@
   import GuideDialogHotkeys from './GuideDialogHotkeys.svelte';
   import HotkeySetting from './HotkeySetting.svelte';
   import { HotkeysProvider } from '@tanstack/svelte-hotkeys';
-  import { ALGORITHM_GROUPS } from '../core/sorting/registry';
+  import { ALGORITHM_GROUPS, ALGORITHM_LIST } from '../core/sorting/registry';
   import { i18n } from '../i18n/index.svelte';
   import { initialBreakpoint, BREAKPOINTS } from '../utils/breakpoints.svelte';
   import { trapFocus, focusFirst } from '../utils/trapFocus';
@@ -179,7 +179,9 @@
           >
             <span>{i18n.t('guide.reference')}</span>
             <span class="flex items-center gap-2">
-              <span class="chip">{i18n.t('guide.algorithmCount')}</span>
+              <span class="chip">
+                {i18n.t('guide.algorithmCount', { count: ALGORITHM_LIST.length })}
+              </span>
               <ChevronDown
                 size={15}
                 class="text-structure transition-transform group-open:rotate-180"

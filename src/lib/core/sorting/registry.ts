@@ -8,6 +8,7 @@ import { heapSort } from './algorithms/heapSort';
 import { countingSort } from './algorithms/countingSort';
 import { radixSort } from './algorithms/radixSort';
 import { bucketSort } from './algorithms/bucketSort';
+import { pigeonholeSort } from './algorithms/pigeonholeSort';
 import { pancakeSort } from './algorithms/pancakeSort';
 import type { AlgorithmCategory, AlgorithmDefinition, AlgorithmId } from './types';
 
@@ -231,6 +232,28 @@ export const ALGORITHMS: Record<AlgorithmId, AlgorithmDefinition> = {
       ],
     },
     run: bucketSort,
+  },
+  pigeonhole: {
+    metadata: {
+      id: 'pigeonhole',
+      name: 'Pigeonhole Sort',
+      category: 'advanced',
+      description:
+        'Gives every target index its own pigeonhole, drops each tile into the hole that matches its target, then walks the holes in order and writes their tiles back. No comparisons are made.',
+      bestTime: 'O(n + N)',
+      averageTime: 'O(n + N)',
+      worstTime: 'O(n + N)',
+      spaceComplexity: 'O(n + N)',
+      stable: true,
+      inPlace: false,
+      quadratic: false,
+      superlinear: false,
+      notes: [
+        'Non-comparison sort. Here N = n because the keys are exactly 0..n−1, so every hole holds exactly one tile.',
+        'Each tile is moved twice: into its hole, then out to its final slot. Counting Sort stores counts and computes destinations instead.',
+      ],
+    },
+    run: pigeonholeSort,
   },
   pancake: {
     metadata: {

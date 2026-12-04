@@ -221,4 +221,21 @@ describe('instrumentation regressions', () => {
     // count phase n + prefix 2b + boundaries (2b - 1) + scatter n
     expect(countReads).toBe(2 * n + 4 * bucketCount - 1);
   });
+
+  it('pigeonhole sort moves every tile twice and never compares', () => {
+    // The whole point of pigeonhole sort: no comparisons, no swaps, and one
+    // auxiliary write per tile into its hole before the gather sweep writes
+    // each tile back. N = n here because the keys are exactly 0..n-1.
+    const n = 100;
+    const { permutation, counters, events } = run('pigeonhole', fisherYates(n, 11));
+    expect(isSorted(permutation)).toBe(true);
+    expect(counters.comparisons).toBe(0);
+    expect(counters.swaps).toBe(0);
+    expect(counters.reads).toBe(2 * n);
+    expect(counters.writes).toBe(2 * n);
+    expect(counters.auxWrites).toBe(n);
+    expect(counters.passes).toBe(2);
+    // Holes hold tiles, not counts, so nothing is narrated on the count readout.
+    expect(events.some((event) => 'auxKind' in event && event.auxKind === 'counts')).toBe(false);
+  });
 });

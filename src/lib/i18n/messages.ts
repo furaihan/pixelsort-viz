@@ -244,7 +244,7 @@ export const EN = {
   'guide.localNote':
     'Everything runs in this browser. Image bytes, thumbnails, and pixel data are never sent to a server.',
   'guide.reference': 'Full algorithm reference',
-  'guide.algorithmCount': '11 ALGORITHMS',
+  'guide.algorithmCount': '{count} ALGORITHMS',
   'guide.algorithm': 'Algorithm',
   'guide.stable': 'Stable',
   'guide.inPlace': 'In-place',
@@ -398,6 +398,8 @@ export const EN = {
   'pass.extract': 'Extract max → {index}',
   'pass.countTargets': 'Count target indices',
   'pass.writeBucketsBack': 'Write buckets back to the image',
+  'pass.distributeHoles': 'Distribute into {count} pigeonholes',
+  'pass.gatherHoles': 'Gather pigeonholes back into the image',
   'pass.pancake': 'Pancake prefix · end {end}',
   'canvas.key': 'KEY',
   'canvas.aux': 'AUX',
@@ -472,6 +474,13 @@ export const EN = {
     'Finds the largest unsorted target index, flips the prefix to bring it to the front, then flips a longer prefix to place it at the end, shrinking the unsorted region.',
   'algorithm.pancake.note1': 'At most two prefix flips per element; each flip reverses a range.',
   'algorithm.pancake.note2': 'Prefix reversal uses only swaps inward from both ends.',
+  'algorithm.pigeonhole.name': 'Pigeonhole Sort',
+  'algorithm.pigeonhole.description':
+    'Gives every target index its own pigeonhole, drops each tile into the hole that matches its target, then walks the holes in order and writes their tiles back. No comparisons are made.',
+  'algorithm.pigeonhole.note1':
+    'Non-comparison sort. Here N = n because the keys are exactly 0..n−1, so every hole holds exactly one tile.',
+  'algorithm.pigeonhole.note2':
+    'Each tile is moved twice: into its hole, then out to its final slot. Counting Sort stores counts and computes destinations instead.',
   'algorithm.complexity.dependsGap': 'Depends on gap sequence',
   'algorithm.complexity.nEarlyExit': 'O(n) with early exit',
   'algorithm.complexity.nkUniform': 'O(n + k) average under uniform distribution',
@@ -751,7 +760,7 @@ export const ID: Record<TranslationKey, string> = {
   'guide.localNote':
     'Semua jalan di browser ini. Byte gambar, miniatur, dan data pikselnya nggak pernah dikirim ke server.',
   'guide.reference': 'Referensi algoritma lengkap',
-  'guide.algorithmCount': '11 ALGORITMA',
+  'guide.algorithmCount': '{count} ALGORITMA',
   'guide.algorithm': 'Algoritma',
   'guide.stable': 'Stabil',
   'guide.inPlace': 'In-place',
@@ -905,6 +914,8 @@ export const ID: Record<TranslationKey, string> = {
   'pass.extract': 'Ambil maksimum → {index}',
   'pass.countTargets': 'Hitung indeks target',
   'pass.writeBucketsBack': 'Tulis bucket balik ke gambar',
+  'pass.distributeHoles': 'Sebarkan ke {count} lubang merpati',
+  'pass.gatherHoles': 'Kumpulkan lubang merpati balik ke gambar',
   'pass.pancake': 'Pancake prefix · akhir {end}',
   'canvas.key': 'KUNCI',
   'canvas.aux': 'BANTU',
@@ -982,6 +993,13 @@ export const ID: Record<TranslationKey, string> = {
     'Paling banyak dua kali balik prefix per elemen; tiap balik membalikkan satu rentang.',
   'algorithm.pancake.note2':
     'Balik prefix cuma pakai penukaran dari kedua ujung ke arah dalam.',
+  'algorithm.pigeonhole.name': 'Pigeonhole Sort',
+  'algorithm.pigeonhole.description':
+    'Beri tiap indeks target lubangnya sendiri, masukkan tiap ubin ke lubang yang cocok dengan targetnya, lalu telusuri lubang-lubangnya berurutan dan tulis kembali ubinnya. Nggak ada perbandingan sama sekali.',
+  'algorithm.pigeonhole.note1':
+    'Sort tanpa perbandingan. Di sini N = n karena kuncinya pas 0..n−1, jadi tiap lubang isinya tepat satu ubin.',
+  'algorithm.pigeonhole.note2':
+    'Tiap ubin dipindahkan dua kali: masuk ke lubangnya, lalu keluar ke slot terakhirnya. Counting Sort menyimpan hitungan dan menghitung posisi tujuannya.',
   'algorithm.complexity.dependsGap': 'Tergantung urutan gap',
   'algorithm.complexity.nEarlyExit': 'O(n) dengan berhenti awal',
   'algorithm.complexity.nkUniform': 'O(n + k) rata-rata kalau distribusi seragam',

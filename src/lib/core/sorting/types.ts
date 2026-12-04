@@ -9,6 +9,7 @@ export type AlgorithmId =
   | 'counting'
   | 'radix'
   | 'bucket'
+  | 'pigeonhole'
   | 'pancake';
 
 export type AlgorithmCategory = 'beginner' | 'intermediate' | 'advanced';

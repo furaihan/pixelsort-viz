@@ -33,6 +33,8 @@ const ids = [
   'counting',
   'radix',
   'bucket',
+  'pigeonhole',
+  'pancake',
 ];
 const results = [];
 

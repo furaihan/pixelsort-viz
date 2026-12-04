@@ -17,6 +17,7 @@ describe('localization dictionaries', () => {
         'presets.title',
         'event.swapDetail',
         'algorithm.radix.description',
+        'algorithm.pigeonhole.description',
       ]),
     );
   });
