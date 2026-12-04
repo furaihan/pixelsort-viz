@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/dev/packages/cli/static/schema.json",
+  "aliases": {
+    "components": "$lib/components",
+    "utils": "$lib/utils.js",
+    "ui": "$lib/components/ui",
+    "hooks": "$lib/hooks"
+  },
+  "baseColor": "neutral",
+  "css": "src/app.css",
+  "style": "default",
+  "tailwind": {
+    "config": "",
+    "css": "src/app.css",
+    "baseColor": "neutral"
+  }
+}
