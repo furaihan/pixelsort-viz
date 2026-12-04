@@ -88,10 +88,10 @@ export const EN = {
   'presets.openTitle': 'Browse preset images',
   'presets.load': 'Load {name}',
   'presets.current': 'CURRENT',
+  'presets.selected': 'SELECTED',
   'presets.close': 'Close presets',
   'presets.dialogNote':
     'Pick an image to load it and shuffle the tiles. Press Esc or the close button to return without loading.',
-  'presets.emptyHint': 'No image yet — or load a preset to see the specimens first.',
   'presets.emptyAction': 'Browse presets, then press Start sorting.',
   'presets.replace':
     'Replace current image with {name}? The current run is discarded and tiles are shuffled again.',
@@ -602,10 +602,10 @@ export const ID: Record<TranslationKey, string> = {
   'presets.openTitle': 'Lihat gambar preset',
   'presets.load': 'Muat {name}',
   'presets.current': 'SEDANG DIPAKAI',
+  'presets.selected': 'DIPILIH',
   'presets.close': 'Tutup preset',
   'presets.dialogNote':
     'Pilih gambar buat dimuat dan mengacak ubin-ubinnya. Tekan Esc atau tombol tutup buat kembali tanpa muat.',
-  'presets.emptyHint': 'Belum ada gambar — atau muat preset buat lihat contohnya dulu.',
   'presets.emptyAction': 'Lihat preset, lalu tekan Mulai Mengurutkan.',
   'presets.replace':
     'Ganti gambar ini pakai {name}? Proses yang berjalan sekarang akan dibuang dan ubinnya diacak ulang.',
