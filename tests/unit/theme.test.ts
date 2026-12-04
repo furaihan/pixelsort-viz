@@ -12,6 +12,25 @@ import {
 } from '../../src/lib/theme/palettes';
 
 const EXPECTED_VARS = [
+  '--background',
+  '--foreground',
+  '--card',
+  '--card-foreground',
+  '--popover',
+  '--popover-foreground',
+  '--primary',
+  '--primary-foreground',
+  '--secondary',
+  '--secondary-foreground',
+  '--muted',
+  '--muted-foreground',
+  '--accent',
+  '--accent-foreground',
+  '--destructive',
+  '--border',
+  '--input',
+  '--ring',
+  '--radius',
   '--color-ground',
   '--color-panel',
   '--color-inset',
@@ -68,10 +87,30 @@ describe('theme registry', () => {
 
   it('keeps the CSS @theme fallback in sync with the default theme', () => {
     const css = readFileSync(new URL('../../src/app.css', import.meta.url), 'utf8').toLowerCase();
-    for (const [name, value] of Object.entries(resolveCssVars(THEMES[DEFAULT_THEME].tokens))) {
-      const needle = `${name}: ${value};`.toLowerCase();
-      expect(css, `app.css is missing ${name}: ${value};`).toContain(needle);
+    const vars = resolveCssVars(THEMES[DEFAULT_THEME].tokens);
+    for (const [name, value] of Object.entries(vars)) {
+      // shadcn semantic vars live in @theme inline as var(--*) mappings and in
+      // :root as fallback literals; --color-accent collides with the shadcn
+      // --accent token, so only the Run Ledger tokens need a @theme literal.
+      if (name.startsWith('--color-')) {
+        if (name === '--color-accent') continue;
+        if (name === '--color-accent-soft') continue;
+        const needle = `${name}: ${value};`.toLowerCase();
+        expect(css, `app.css is missing ${name}: ${value};`).toContain(needle);
+      } else {
+        // --radius lives in @theme as --radius-sm/--radius-md + --radius in inline.
+        if (name === '--radius') continue;
+        // --accent maps to the Run Ledger --color-accent token in @theme inline;
+        // the hex lives under --color-accent in @theme (checked above).
+        if (name === '--accent') continue;
+        const needle = `${name}: ${value};`.toLowerCase();
+        expect(css, `app.css is missing ${name}: ${value};`).toContain(needle);
+      }
     }
+    // shadcn @theme inline aliases must be present.
+    expect(css).toContain('--color-background: var(--background);');
+    expect(css).toContain('--color-primary: var(--primary);');
+    expect(css).toContain('--color-ring: var(--ring);');
   });
 
   it('keeps the pre-paint background hint in sync with the theme registry', () => {

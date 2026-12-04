@@ -21,16 +21,22 @@
 
 <svelte:element
   this={inline ? 'div' : 'section'}
-  class={inline ? 'grid content-start gap-2.5' : 'panel'}
+  class={inline
+    ? 'grid content-start gap-2.5'
+    : 'rounded-[var(--radius-md)] border border-rule bg-panel'}
   role={inline ? 'group' : undefined}
   aria-labelledby={labelledBy}
 >
-  <div class={inline ? 'flex items-center justify-between gap-2' : 'panel-head'}>
+  <div
+    class={inline
+      ? 'flex items-center justify-between gap-2'
+      : 'flex items-center justify-between gap-3 border-b border-rule px-4 py-3'}
+  >
     {@render title()}
     {@render chip?.()}
   </div>
 
-  <div class={inline ? 'grid' : 'panel-body'}>
+  <div class={inline ? 'grid' : 'p-4'}>
     {@render children()}
   </div>
 </svelte:element>

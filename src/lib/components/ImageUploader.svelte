@@ -6,6 +6,8 @@
   import X from '@lucide/svelte/icons/x';
   import { app } from '../stores/appState.svelte';
   import { i18n } from '../i18n/index.svelte';
+  import { Button } from '$lib/components/ui/button/index.js';
+  import * as Alert from '$lib/components/ui/alert/index.js';
 
   let { compact = false, showError = true }: { compact?: boolean; showError?: boolean } = $props();
 
@@ -149,8 +151,10 @@
 
   {#if !compact}
     <div class="flex flex-wrap items-center gap-2.5">
-      <button
-        class="btn btn-small btn-ghost compact:min-h-11"
+      <Button
+        variant="ghost"
+        size="sm"
+        class="compact:min-h-11"
         id="load-sample"
         type="button"
         onclick={loadStarterRun}
@@ -158,7 +162,7 @@
       >
         <Sparkles size={15} aria-hidden="true" focusable="false" />
         {i18n.t('upload.trySample')}
-      </button>
+      </Button>
       <span class="max-w-[42ch] text-[11px] leading-[1.4] text-muted">
         {i18n.t('upload.sampleDescription')}
       </span>
@@ -166,17 +170,19 @@
   {/if}
 
   {#if showError && app.uploadError}
-    <div class="alert items-center [&>span]:flex-1" role="alert">
+    <Alert.Root variant="destructive" class="items-center [&_[data-slot=alert-description]]:flex-1">
       <TriangleAlert size={16} aria-hidden="true" focusable="false" />
-      <span>{i18n.text(app.uploadError)}</span>
-      <button
-        class="inline-flex size-6 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-inherit hover:bg-text/10"
+      <Alert.Description>{i18n.text(app.uploadError)}</Alert.Description>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        class="size-6 hover:bg-text/10"
         type="button"
         aria-label={i18n.t('upload.dismissError')}
         onclick={() => app.dismissUploadError()}
       >
         <X size={14} aria-hidden="true" focusable="false" />
-      </button>
-    </div>
+      </Button>
+    </Alert.Root>
   {/if}
 </div>

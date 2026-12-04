@@ -49,6 +49,7 @@ class ThemeStore {
     const definition = THEMES[this.current];
     const root = document.documentElement;
     root.dataset.theme = definition.id;
+    root.classList.add('dark');
     root.style.colorScheme = definition.scheme ?? 'dark';
 
     const vars = resolveCssVars(definition.tokens);

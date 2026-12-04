@@ -7,6 +7,8 @@
   } from '@tanstack/svelte-hotkeys';
   import type { AppHotkeyId } from '@tanstack/svelte-hotkeys';
   import { i18n } from '../i18n/index.svelte';
+  import { Button } from '$lib/components/ui/button/index.js';
+  import { Badge } from '$lib/components/ui/badge/index.js';
 
   let { id, label }: { id: AppHotkeyId; label: string } = $props();
 
@@ -62,23 +64,26 @@
     {/if}
   </div>
   <div class="flex flex-wrap items-center justify-end gap-2">
-    <kbd class="chip min-w-[72px] justify-center text-center">{displayHotkey}</kbd>
+    <Badge variant="outline" class="min-w-[72px] justify-center text-center">
+      <kbd class="font-mono">{displayHotkey}</kbd>
+    </Badge>
     {#if recorder.isRecording}
-      <button class="btn btn-small btn-ghost" type="button" onclick={recorder.cancelRecording}>
+      <Button variant="ghost" size="sm" type="button" onclick={recorder.cancelRecording}>
         {i18n.t('common.dismiss')}
-      </button>
+      </Button>
     {:else}
-      <button class="btn btn-small btn-ghost" type="button" onclick={recorder.startRecording}>
+      <Button variant="ghost" size="sm" type="button" onclick={recorder.startRecording}>
         {i18n.t('hotkeys.change')}
-      </button>
+      </Button>
     {/if}
-    <button
-      class="btn btn-small btn-ghost"
+    <Button
+      variant="ghost"
+      size="sm"
       type="button"
       onclick={() => customHotkeys.resetCustomHotkey(id)}
       disabled={!isCustom}
     >
       {i18n.t('hotkeys.reset')}
-    </button>
+    </Button>
   </div>
 </div>

@@ -6,6 +6,9 @@
   import type { TranslationKey } from '../i18n/messages';
   import { theme } from '../theme/index.svelte';
   import { THEME_LIST } from '../theme/palettes';
+  import { Button } from '$lib/components/ui/button/index.js';
+  import { Badge } from '$lib/components/ui/badge/index.js';
+  import * as Select from '$lib/components/ui/select/index.js';
 
   let { onopenGuide }: { onopenGuide: () => void } = $props();
 
@@ -46,8 +49,23 @@
       <Lock size={12} aria-hidden="true" focusable="false" />
       {i18n.t('common.local100')}
     </span>
-    <span
-      class="chip {statusTone} tiny:hidden"
+    <Badge
+      variant={app.statusTone === 'live'
+        ? 'focal'
+        : app.statusTone === 'done'
+          ? 'accent'
+          : app.statusTone === 'error'
+            ? 'destructive'
+            : 'outline'}
+      class="tiny:hidden {app.statusTone === 'live'
+        ? 'border-focal/60'
+        : app.statusTone === 'paused'
+          ? 'border-rule-strong text-muted'
+          : app.statusTone === 'done'
+            ? 'border-accent/60'
+            : app.statusTone === 'error'
+              ? 'border-danger/60'
+              : ''}"
       data-tone={app.statusTone}
       role="status"
       aria-live="polite"
@@ -57,35 +75,50 @@
         aria-hidden="true"
       ></span>
       {i18n.statusLabel(app.status)}
-    </span>
-    <button
-      class="btn btn-small btn-ghost narrow:size-11 narrow:gap-0 narrow:p-0 narrow:text-[0px] tight:size-10 narrow:[&_svg]:size-4"
+    </Badge>
+    <Button
+      variant="ghost"
+      size="sm"
+      class="narrow:size-11 narrow:gap-0 narrow:p-0 narrow:text-[0px] tight:size-10 narrow:[&_svg]:size-4"
       type="button"
       onclick={onopenGuide}
     >
       <CircleQuestionMark size={15} aria-hidden="true" focusable="false" />
       {i18n.t('common.howWorks')}
-    </button>
+    </Button>
     <label class="sr-only" for="theme-select">{i18n.t('theme.label')}</label>
-    <select
-      id="theme-select"
-      class="btn btn-small max-w-[150px] min-w-0 mono text-[11px] narrow:min-h-11 tight:max-w-[112px]"
-      bind:value={theme.current}
-      aria-label={i18n.t('theme.label')}
-    >
-      {#each THEME_LIST as option}
-        <option value={option.id}>{i18n.t(option.nameKey as TranslationKey)}</option>
-      {/each}
-    </select>
+    <Select.Root type="single" bind:value={theme.current}>
+      <Select.Trigger
+        id="theme-select"
+        size="sm"
+        aria-label={i18n.t('theme.label')}
+        class="max-w-[150px] min-w-0 mono text-[11px] narrow:min-h-11 tight:max-w-[112px]"
+      >
+        {i18n.t(
+          (THEME_LIST.find((option) => option.id === theme.current)?.nameKey ??
+            'theme.warmGraphite') as TranslationKey,
+        )}
+      </Select.Trigger>
+      <Select.Content>
+        {#each THEME_LIST as option}
+          <Select.Item value={option.id} label={i18n.t(option.nameKey as TranslationKey)} />
+        {/each}
+      </Select.Content>
+    </Select.Root>
     <label class="sr-only" for="language-select">{i18n.t('language.label')}</label>
-    <select
-      id="language-select"
-      class="btn btn-small max-w-[150px] min-w-0 mono text-[11px] narrow:min-h-11 tight:max-w-[112px]"
-      bind:value={i18n.locale}
-      aria-label={i18n.t('language.label')}
-    >
-      <option value="en">{i18n.t('language.english')}</option>
-      <option value="id">{i18n.t('language.indonesian')}</option>
-    </select>
+    <Select.Root type="single" bind:value={i18n.locale}>
+      <Select.Trigger
+        id="language-select"
+        size="sm"
+        aria-label={i18n.t('language.label')}
+        class="max-w-[150px] min-w-0 mono text-[11px] narrow:min-h-11 tight:max-w-[112px]"
+      >
+        {i18n.locale === 'id' ? i18n.t('language.indonesian') : i18n.t('language.english')}
+      </Select.Trigger>
+      <Select.Content>
+        <Select.Item value="en" label={i18n.t('language.english')} />
+        <Select.Item value="id" label={i18n.t('language.indonesian')} />
+      </Select.Content>
+    </Select.Root>
   </div>
 </header>

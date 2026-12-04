@@ -39,7 +39,11 @@
 
 <div class="grid gap-3">
   <div class="grid content-start gap-1.5">
-    <span class="label">{i18n.t('playback.mode')}</span>
+    <span
+      class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+    >
+      {i18n.t('playback.mode')}
+    </span>
     <div
       class="inline-flex w-fit rounded-[6px] border border-rule bg-inset p-0.5"
       role="group"
@@ -74,7 +78,11 @@
 
   <div class="grid content-start gap-1.5">
     <div class="flex items-center justify-between gap-2">
-      <span class="label">{speedCaption}</span>
+      <span
+        class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+      >
+        {speedCaption}
+      </span>
       <span class="mono text-[13px] font-bold text-text">{speedText}</span>
     </div>
     <input

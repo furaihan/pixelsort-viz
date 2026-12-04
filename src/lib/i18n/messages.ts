@@ -723,8 +723,7 @@ export const ID: Record<TranslationKey, string> = {
     'Perbandingan + pembacaan + penulisan. Pertukaran nggak ditambah lagi karena bacaan dan tulisannya sudah dihitung.',
   'stats.definitionActiveCompute':
     'Waktu yang dipakai worker buat menghitung. Waktu jeda dan waktu pemutaran nggak dihitung.',
-  'stats.definitionAuxWrites':
-    'Penulisan ke buffer bantu, misalnya array sementara di merge sort.',
+  'stats.definitionAuxWrites': 'Penulisan ke buffer bantu, misalnya array sementara di merge sort.',
   'stats.definitionPasses': 'Pass, partisi, atau operasi gabung yang khas tiap algoritma.',
   'stats.definitionMaxDepth':
     'Tingkat rekursi paling dalam, buat sort rekursif seperti merge dan quick.',
@@ -799,8 +798,7 @@ export const ID: Record<TranslationKey, string> = {
   'error.sampleCreate': 'Gambar contoh nggak bisa dibuat. Pilih aja file gambar.',
   'error.presetLoad': 'Gambar preset nggak bisa dimuat. Pilih gambar lain aja.',
   'error.fileEmpty': 'File ini kosong. Pilih gambar PNG, JPEG, atau WebP.',
-  'error.fileTooLarge':
-    'File ini {megabytes} MB. Batasnya 40 MB. Pilih file yang lebih kecil.',
+  'error.fileTooLarge': 'File ini {megabytes} MB. Batasnya 40 MB. Pilih file yang lebih kecil.',
   'error.fileType': 'File ini bukan gambar PNG, JPEG, atau WebP. Pilih file gambar yang didukung.',
   'error.decode':
     'Gambar ini nggak bisa dibaca. Mungkin rusak atau formatnya nggak didukung. Coba gambar lain.',
@@ -991,8 +989,7 @@ export const ID: Record<TranslationKey, string> = {
     'Cari indeks target terbesar yang belum terurut, balikkan prefix biar ke depan, lalu balikkan prefix yang lebih panjang biar mendarat di ujung, menyusutkan area yang belum terurut.',
   'algorithm.pancake.note1':
     'Paling banyak dua kali balik prefix per elemen; tiap balik membalikkan satu rentang.',
-  'algorithm.pancake.note2':
-    'Balik prefix cuma pakai penukaran dari kedua ujung ke arah dalam.',
+  'algorithm.pancake.note2': 'Balik prefix cuma pakai penukaran dari kedua ujung ke arah dalam.',
   'algorithm.pigeonhole.name': 'Pigeonhole Sort',
   'algorithm.pigeonhole.description':
     'Beri tiap indeks target lubangnya sendiri, masukkan tiap ubin ke lubang yang cocok dengan targetnya, lalu telusuri lubang-lubangnya berurutan dan tulis kembali ubinnya. Nggak ada perbandingan sama sekali.',

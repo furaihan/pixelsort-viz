@@ -19,6 +19,8 @@
   import { theme } from '../theme/index.svelte';
   import { getCanvasPalette } from '../theme/palettes';
   import { canvasRenderer } from '../utils/canvasRenderer';
+  import { Button } from '$lib/components/ui/button/index.js';
+  import * as Alert from '$lib/components/ui/alert/index.js';
 
   let mainCanvas: HTMLCanvasElement;
   let overlayCanvas: HTMLCanvasElement;
@@ -227,17 +229,29 @@
         </div>
         <dl class="grid grid-cols-3 gap-3 border-t border-accent/20 pt-2.5 compact:gap-2">
           <div class="grid gap-0.5">
-            <dt class="label">{i18n.t('workspace.proofElements')}</dt>
+            <dt
+              class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+            >
+              {i18n.t('workspace.proofElements')}
+            </dt>
             <dd class="mono text-[15px] font-bold text-accent">
               {formatNumber(app.gridInfo?.elementCount ?? 0)}
             </dd>
           </div>
           <div class="grid gap-0.5">
-            <dt class="label">{i18n.t('stats.totalOps')}</dt>
+            <dt
+              class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+            >
+              {i18n.t('stats.totalOps')}
+            </dt>
             <dd class="mono text-[15px] font-bold text-text">{formatNumber(app.totalOps)}</dd>
           </div>
           <div class="grid gap-0.5">
-            <dt class="label">{i18n.t('stats.activeCompute')}</dt>
+            <dt
+              class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+            >
+              {i18n.t('stats.activeCompute')}
+            </dt>
             <dd class="mono text-[15px] font-bold text-text">{formatTime(app.activeMs)}</dd>
           </div>
         </dl>
@@ -269,8 +283,10 @@
         <div
           class="absolute top-full right-0 z-20 mt-1.5 grid w-[min(300px,calc(100vw-32px))] gap-2 rounded-[12px] border border-rule-strong bg-panel p-3 compact:right-auto compact:left-0"
         >
-          <button
-            class="btn btn-small justify-start btn-ghost compact:min-h-11"
+          <Button
+            variant="ghost"
+            size="sm"
+            class="justify-start compact:min-h-11"
             type="button"
             onclick={() => app.toggleGhost()}
             aria-pressed={app.ghostOriginal}
@@ -283,19 +299,21 @@
             {app.ghostOriginal
               ? i18n.t('workspace.hideOriginalGhost')
               : i18n.t('workspace.showOriginalGhost')}
-          </button>
+          </Button>
           <p class="px-1 text-[12px] leading-[1.45] text-muted">
             {i18n.t('image.removeConsequence')}
           </p>
-          <button
-            class="btn btn-small justify-start btn-ghost text-danger hover:border-danger/50 hover:text-danger compact:min-h-11"
+          <Button
+            variant="ghost"
+            size="sm"
+            class="justify-start text-danger hover:border-danger/50 hover:text-danger compact:min-h-11"
             type="button"
             onclick={() => app.clearImage()}
             title={i18n.t('image.removeTitle')}
           >
             <Trash size={14} aria-hidden="true" focusable="false" />
             {i18n.t('image.removeImage')}
-          </button>
+          </Button>
         </div>
       </details>
       <span
@@ -324,18 +342,20 @@
     {/if}
 
     {#if app.notice}
-      <div class="alert items-center alert-warning [&>span]:flex-1" role="status">
+      <Alert.Root variant="warning" class="items-center [&_[data-slot=alert-description]]:flex-1">
         <Info size={15} aria-hidden="true" focusable="false" />
-        <span>{i18n.text(app.notice)}</span>
-        <button
-          class="inline-flex size-8 flex-none cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-inherit hover:bg-text/10 compact:size-11"
+        <Alert.Description>{i18n.text(app.notice)}</Alert.Description>
+        <Button
+          variant="ghost"
+          size="icon"
+          class="size-8 hover:bg-text/10 compact:size-11"
           type="button"
           aria-label={i18n.t('image.dismissNotice')}
           onclick={() => app.dismissNotice()}
         >
           <X size={13} aria-hidden="true" focusable="false" />
-        </button>
-      </div>
+        </Button>
+      </Alert.Root>
     {/if}
   </div>
   {#if !app.hasImage}
@@ -379,7 +399,11 @@
     class="flex items-center gap-4 rounded-[12px] border border-rule bg-panel/70 px-4 py-3"
     aria-live={app.isRunning ? 'off' : 'polite'}
   >
-    <span class="label flex-none">{i18n.t('workspace.observation')}</span>
+    <span
+      class="mb-1.5 block flex-none font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+    >
+      {i18n.t('workspace.observation')}
+    </span>
     <div class="grid min-w-0 flex-1 gap-px">
       <strong class="truncate text-[13px] font-bold">{i18n.text(app.currentLabel)}</strong>
       <span class="line-clamp-2 text-[12px] text-muted">{i18n.text(app.currentDetail)}</span>

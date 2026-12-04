@@ -14,7 +14,9 @@
 
 <svelte:element
   this={inline ? 'div' : 'section'}
-  class={inline ? 'grid content-start gap-3' : 'grid gap-3 panel p-3'}
+  class={inline
+    ? 'grid content-start gap-3'
+    : 'grid gap-3 rounded-[var(--radius-md)] border border-rule bg-panel p-3'}
   role={inline ? 'group' : undefined}
   aria-label={i18n.t('playback.title')}
 >

@@ -209,9 +209,7 @@ export class AppState {
 
   get canStart(): boolean {
     return (
-      Boolean(this.permutation) &&
-      (this.workload?.canStart ?? false) &&
-      this.status !== 'running'
+      Boolean(this.permutation) && (this.workload?.canStart ?? false) && this.status !== 'running'
     );
   }
 
@@ -252,7 +250,10 @@ export class AppState {
     return value;
   }
 
-  private statusToneCache: { status: RunStatus; value: 'idle' | 'live' | 'paused' | 'done' | 'error' } | null = null;
+  private statusToneCache: {
+    status: RunStatus;
+    value: 'idle' | 'live' | 'paused' | 'done' | 'error';
+  } | null = null;
 
   get statusTone(): 'idle' | 'live' | 'paused' | 'done' | 'error' {
     if (this.statusToneCache?.status === this.status) return this.statusToneCache.value;

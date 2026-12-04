@@ -39,7 +39,9 @@ export const trapFocusAttachment: Attachment<HTMLElement> = trapFocus;
  * comments in Guide/Preset after the attachment replaces the copied trap.
  */
 export function focusFirst(root: HTMLElement): void {
-  root.querySelector<HTMLElement>(
-    'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-  )?.focus();
+  root
+    .querySelector<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+    )
+    ?.focus();
 }

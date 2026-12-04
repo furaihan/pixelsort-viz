@@ -109,8 +109,11 @@
           <PlaybackActions />
         </div>
 
-        <section class="panel shell:order-3" aria-labelledby="conditions-title">
-          <div class="panel-head">
+        <section
+          class="rounded-[var(--radius-md)] border border-rule bg-panel shell:order-3"
+          aria-labelledby="conditions-title"
+        >
+          <div class="flex items-center justify-between gap-3 border-b border-rule px-4 py-3">
             <h2 class="panel-title" id="conditions-title">
               <Layers size={16} aria-hidden="true" focusable="false" />
               {i18n.t('conditions.title')}

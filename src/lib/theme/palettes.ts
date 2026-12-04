@@ -153,24 +153,52 @@ export function isThemeId(value: unknown): value is ThemeId {
  * Expand a theme's canonical tokens into the `--color-*` custom properties
  * consumed by Tailwind utilities and the app's CSS. Optional tokens inherit
  * from their canonical counterpart so a theme only specifies what differs.
+ *
+ * Also emits the shadcn-svelte semantic variables (--background, --card,
+ * --primary, --muted, --border, --ring, ...) aliasing the Run Ledger palette
+ * so copied shadcn components resolve to the active theme at runtime. The
+ * `@theme inline` block in app.css maps them to Tailwind color utilities.
  */
 export function resolveCssVars(tokens: ThemeTokens): Record<string, string> {
+  const ruleStrong = tokens.ruleStrong ?? tokens.structure;
+  const accentSoft = tokens.accentSoft ?? tokens.accent;
+  const danger = tokens.danger ?? SEMANTIC.danger;
+  const warning = tokens.warning ?? SEMANTIC.warning;
   return {
     '--color-ground': tokens.ground,
     '--color-panel': tokens.panel,
     '--color-inset': tokens.inset,
     '--color-raised': tokens.raised,
     '--color-rule': tokens.rule,
-    '--color-rule-strong': tokens.ruleStrong ?? tokens.structure,
+    '--color-rule-strong': ruleStrong,
     '--color-accent': tokens.accent,
-    '--color-accent-soft': tokens.accentSoft ?? tokens.accent,
+    '--color-accent-soft': accentSoft,
     '--color-focal': tokens.focal,
     '--color-structure': tokens.structure,
     '--color-text': tokens.text,
     '--color-muted': tokens.muted,
     '--color-muted-2': tokens.muted2,
-    '--color-danger': tokens.danger ?? SEMANTIC.danger,
-    '--color-warning': tokens.warning ?? SEMANTIC.warning,
+    '--color-danger': danger,
+    '--color-warning': warning,
+    '--background': tokens.ground,
+    '--foreground': tokens.text,
+    '--card': tokens.panel,
+    '--card-foreground': tokens.text,
+    '--popover': tokens.panel,
+    '--popover-foreground': tokens.text,
+    '--primary': tokens.focal,
+    '--primary-foreground': tokens.ground,
+    '--secondary': tokens.inset,
+    '--secondary-foreground': tokens.text,
+    '--muted': tokens.inset,
+    '--muted-foreground': tokens.muted,
+    '--accent': tokens.accent,
+    '--accent-foreground': tokens.ground,
+    '--destructive': danger,
+    '--border': tokens.rule,
+    '--input': ruleStrong,
+    '--ring': tokens.accent,
+    '--radius': '6px',
   };
 }
 

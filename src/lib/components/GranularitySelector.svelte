@@ -5,6 +5,7 @@
   import { BLOCK_SIZES } from '../core/image/imageTypes';
   import { formatNumber } from '../utils/format';
   import { i18n } from '../i18n/index.svelte';
+  import { Badge } from '$lib/components/ui/badge/index.js';
 
   let { inline = false }: { inline?: boolean } = $props();
 
@@ -28,7 +29,7 @@
 {/snippet}
 
 {#snippet chip()}
-  <span class="chip chip-soft">{`${app.blockSize} ${i18n.t('workspace.px')}`}</span>
+  <Badge variant="soft">{`${app.blockSize} ${i18n.t('workspace.px')}`}</Badge>
 {/snippet}
 
 <Panel {inline} labelledBy="granularity-title" {title} {chip}>
@@ -37,7 +38,9 @@
     <div class="grid grid-cols-6 gap-1.5 narrow:grid-cols-3">
       {#each BLOCK_SIZES as size}
         <label
-          class="{segmentBase} {segmentFocus} {app.blockSize === size ? segmentActive : segmentIdle}"
+          class="{segmentBase} {segmentFocus} {app.blockSize === size
+            ? segmentActive
+            : segmentIdle}"
         >
           <input
             type="radio"
@@ -60,15 +63,25 @@
     {app.runNumber === 0 ? i18n.t('granularity.recommended') : i18n.t('granularity.largeBlocks')}
   </p>
 
-  <div class="mt-3 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2.5 border-t border-rule pt-2.5">
+  <div
+    class="mt-3 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-2.5 border-t border-rule pt-2.5"
+  >
     <div class="grid gap-1">
-      <span class="label">{i18n.t('common.grid')}</span>
+      <span
+        class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+      >
+        {i18n.t('common.grid')}
+      </span>
       <strong class="mono text-[15px] font-bold text-text">
         {app.gridInfo ? `${app.gridInfo.columns} × ${app.gridInfo.rows}` : '—'}
       </strong>
     </div>
     <div class="grid gap-1">
-      <span class="label">{i18n.t('granularity.sortableElements')}</span>
+      <span
+        class="mb-1.5 block font-mono text-[11px] leading-[1.2] font-bold tracking-[0.12em] text-muted uppercase"
+      >
+        {i18n.t('granularity.sortableElements')}
+      </span>
       <strong class="mono text-data leading-none text-text">
         {app.gridInfo ? formatNumber(app.gridInfo.elementCount) : '—'}
       </strong>

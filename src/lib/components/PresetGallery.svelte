@@ -8,40 +8,23 @@
   import { PRESET_IMAGES } from '../core/image/presets';
   import { app } from '../stores/appState.svelte';
   import { i18n } from '../i18n/index.svelte';
-  import { trapFocus, focusFirst } from '../utils/trapFocus';
-  import { untrack } from 'svelte';
+  import { Button } from '$lib/components/ui/button/index.js';
+  import * as Dialog from '$lib/components/ui/dialog/index.js';
 
   let { compact = false }: { compact?: boolean } = $props();
 
   // The gallery lives in a modal in both variants: the empty specimen plate
   // shows only a trigger button, which keeps the inline page compact.
-  const uid = $props.id();
-  let dialog = $state<HTMLDialogElement | null>(null);
   let open = $state(false);
   let pendingId = $state<string | null>(null);
-  let lastTrigger = $state<HTMLButtonElement | null>(null);
-
-  const titleId = `${uid}-title`;
-  const introId = `${uid}-intro`;
-  const replaceTitleId = `${uid}-replace-title`;
-  const replaceIntroId = `${uid}-replace-intro`;
-  const dialogId = `${uid}-dialog`;
 
   let pendingPreset = $derived(
     pendingId === null ? undefined : PRESET_IMAGES.find((preset) => preset.id === pendingId),
   );
-  let pendingName = $derived(
-    pendingPreset ? i18n.t(pendingPreset.nameKey) : (pendingId ?? ''),
-  );
+  let pendingName = $derived(pendingPreset ? i18n.t(pendingPreset.nameKey) : (pendingId ?? ''));
 
   function isCurrent(fileName: string): boolean {
     return app.imageInfo?.fileName === fileName;
-  }
-
-  function browse(currentTarget: EventTarget & HTMLButtonElement): void {
-    pendingId = null;
-    lastTrigger = currentTarget;
-    open = true;
   }
 
   function load(id: string): void {
@@ -62,60 +45,9 @@
     load(id);
   }
 
-  function close(): void {
-    pendingId = null;
-    open = false;
-  }
-
-  /**
-   * The native Escape path fires `close` while the confirm's Cancel button
-   * still holds focus; that button unmounts, so focus would fall to `<body>`.
-   * Park it on a tile that survives the close instead.
-   */
-  function handleNativeClose(): void {
-    const inside = dialog?.contains(document.activeElement) === true;
-    if (inside && dialog) {
-      (dialog.querySelector<HTMLButtonElement>('[aria-current]') ??
-        dialog.querySelector<HTMLButtonElement>('[data-preset-id]'))?.focus();
-    }
-    close();
-  }
-
-  /** Cancel returns to the grid; the tile that was pending keeps the focus. */
   function cancelReplace(): void {
-    const id = pendingId;
     pendingId = null;
-    if (!id) return;
-    dialog?.querySelector<HTMLButtonElement>(`[data-preset-id="${id}"]`)?.focus();
   }
-
-  function handleDialogClick(event: MouseEvent): void {
-    if (event.target === dialog) close();
-  }
-
-  $effect(() => {
-    if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      // Land on the current specimen, or the first plate, so the keyboard
-      // starts inside the grid rather than on the close button.
-      const preferred =
-        dialog.querySelector<HTMLButtonElement>('[aria-current]') ??
-        dialog.querySelector<HTMLButtonElement>('[data-preset-id]');
-      (preferred ?? focusFirst(dialog))?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
-  });
-
-  $effect(() => {
-    const wasOpen = open;
-    if (!wasOpen && lastTrigger && lastTrigger.isConnected) {
-      lastTrigger.focus({ preventScroll: true });
-    }
-    // Untrack the trigger: only the open→closed transition should refocus.
-    untrack(() => lastTrigger);
-  });
 </script>
 
 {#snippet tiles(columns: string)}
@@ -179,118 +111,128 @@
   </div>
 {/snippet}
 
-{#if compact}
-  <button
-    class="btn flex min-h-10 cursor-pointer btn-ghost disabled:cursor-progress compact:min-h-11"
-    type="button"
-    onclick={(event) => browse(event.currentTarget)}
-    disabled={app.isLoadingImage}
-    aria-haspopup="dialog"
-    aria-controls={dialogId}
-    title={i18n.t('presets.openTitle')}
-  >
-    <ImageIcon size={15} aria-hidden="true" focusable="false" />
-    {i18n.t('presets.open')}
-    <ChevronDown size={13} class="text-muted" aria-hidden="true" focusable="false" />
-  </button>
-{:else}
-  <div
-    class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[12px] border border-rule bg-inset/40 px-4 py-3"
-  >
-    <span class="panel-title">
-      <ImageIcon size={16} aria-hidden="true" focusable="false" />
-      {i18n.t('presets.title')}
-    </span>
-    <span class="max-w-[44ch] flex-1 text-[11px] leading-[1.4] text-muted">
-      {i18n.t('presets.subtitle')}
-    </span>
-    <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span class="text-[11px] text-muted">{i18n.t('presets.emptyAction')}</span>
-      <button
-        class="btn flex min-h-10 cursor-pointer disabled:cursor-progress"
-        type="button"
-        onclick={(event) => browse(event.currentTarget)}
-        disabled={app.isLoadingImage}
-        aria-haspopup="dialog"
-        aria-controls={dialogId}
-        title={i18n.t('presets.openTitle')}
-      >
-        <ImageIcon size={15} aria-hidden="true" focusable="false" />
-        {i18n.t('presets.open')}
-        <ChevronDown size={13} class="text-muted" aria-hidden="true" focusable="false" />
-      </button>
-    </span>
-  </div>
-{/if}
-
-<dialog
-  bind:this={dialog}
-  {@attach trapFocus}
-  id={dialogId}
-  class="m-auto max-h-[88vh] w-[min(600px,calc(100vw-28px))] rounded-[12px] border border-rule-strong bg-panel p-0 text-text shadow-[0_24px_70px_rgba(0,0,0,0.55)] backdrop:bg-black/70 backdrop:backdrop-blur-[4px]"
-  aria-labelledby={pendingId ? replaceTitleId : titleId}
-  aria-describedby={pendingId ? replaceIntroId : introId}
-  onclose={handleNativeClose}
-  onclick={handleDialogClick}
->
-  <div class="grid max-h-[88vh] grid-rows-[auto_minmax(0,1fr)]">
-    <header class="flex items-start justify-between gap-4 border-b border-rule px-4 pt-4 pb-3.5">
-      <div class="min-w-0">
-        {#if pendingId}
-          <h3 class="panel-title" id={replaceTitleId}>
-            <TriangleAlert size={16} aria-hidden="true" focusable="false" />
-            {i18n.t('presets.replaceAction')}
-          </h3>
-          <p class="mt-1.5 max-w-[48ch] text-[12px] leading-[1.5] text-muted" id={replaceIntroId}>
-            {i18n.t('presets.replace', { name: pendingName })}
-          </p>
-          <div class="mt-2.5 flex flex-wrap gap-2">
-            <button
-              class="btn btn-small min-h-10 btn-primary cursor-pointer"
+<Dialog.Root bind:open>
+  {#if compact}
+    <Dialog.Trigger>
+      {#snippet child({ props })}
+        <Button
+          variant="ghost"
+          size="default"
+          class="min-h-10 disabled:cursor-progress compact:min-h-11"
+          type="button"
+          disabled={app.isLoadingImage}
+          title={i18n.t('presets.openTitle')}
+          {...props}
+        >
+          <ImageIcon size={15} aria-hidden="true" focusable="false" />
+          {i18n.t('presets.open')}
+          <ChevronDown size={13} class="text-muted" aria-hidden="true" focusable="false" />
+        </Button>
+      {/snippet}
+    </Dialog.Trigger>
+  {:else}
+    <div
+      class="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[12px] border border-rule bg-inset/40 px-4 py-3"
+    >
+      <span class="panel-title">
+        <ImageIcon size={16} aria-hidden="true" focusable="false" />
+        {i18n.t('presets.title')}
+      </span>
+      <span class="max-w-[44ch] flex-1 text-[11px] leading-[1.4] text-muted">
+        {i18n.t('presets.subtitle')}
+      </span>
+      <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span class="text-[11px] text-muted">{i18n.t('presets.emptyAction')}</span>
+        <Dialog.Trigger>
+          {#snippet child({ props })}
+            <Button
+              variant="outline"
+              size="default"
+              class="min-h-10 disabled:cursor-progress"
               type="button"
-              onclick={() => pendingId && load(pendingId)}
+              disabled={app.isLoadingImage}
+              title={i18n.t('presets.openTitle')}
+              {...props}
             >
               <ImageIcon size={15} aria-hidden="true" focusable="false" />
-              {i18n.t('presets.replaceAction')}
-            </button>
-            <button
-              class="btn btn-small min-h-10 cursor-pointer"
-              type="button"
-              onclick={cancelReplace}
-            >
-              {i18n.t('presets.cancelAction')}
-            </button>
-          </div>
-        {:else}
-          <h3 class="panel-title" id={titleId}>
-            <ImageIcon size={16} aria-hidden="true" focusable="false" />
-            {i18n.t('presets.title')}
-          </h3>
-          <p
-            class="mt-1.5 block max-w-[40ch] text-[11px] leading-[1.4] text-muted"
-            id={introId}
-          >
-            {i18n.t('presets.dialogNote')}
-          </p>
-        {/if}
-      </div>
-      <button
-        class="inline-flex size-8 flex-none cursor-pointer items-center justify-center rounded-[6px] border border-rule bg-inset text-muted hover:border-rule-strong hover:text-text compact:size-11"
-        type="button"
-        aria-label={i18n.t('presets.close')}
-        onclick={close}
-      >
-        <X size={15} aria-hidden="true" focusable="false" />
-      </button>
-    </header>
-    <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-    <div
-      class="overflow-auto px-4 pt-3.5 pb-4"
-      tabindex="0"
-      role="region"
-      aria-labelledby={pendingId ? replaceTitleId : titleId}
-    >
-      {@render tiles('grid-cols-4 compact:grid-cols-2')}
+              {i18n.t('presets.open')}
+              <ChevronDown size={13} class="text-muted" aria-hidden="true" focusable="false" />
+            </Button>
+          {/snippet}
+        </Dialog.Trigger>
+      </span>
     </div>
-  </div>
-</dialog>
+  {/if}
+
+  <Dialog.Portal>
+    <Dialog.Overlay />
+    <Dialog.Content
+      class="max-h-[88vh] w-[min(600px,calc(100vw-28px))] rounded-[var(--radius-md)] border border-rule-strong bg-panel p-0 text-text shadow-[0_24px_70px_rgba(0,0,0,0.55)]"
+      aria-describedby={pendingId ? undefined : undefined}
+    >
+      <div class="grid max-h-[88vh] grid-rows-[auto_minmax(0,1fr)]">
+        <header
+          class="flex items-start justify-between gap-4 border-b border-rule px-4 pt-4 pb-3.5"
+        >
+          <div class="min-w-0">
+            {#if pendingId}
+              <Dialog.Title class="panel-title">
+                <TriangleAlert size={16} aria-hidden="true" focusable="false" />
+                {i18n.t('presets.replaceAction')}
+              </Dialog.Title>
+              <Dialog.Description class="mt-1.5 max-w-[48ch] text-[12px] leading-[1.5] text-muted">
+                {i18n.t('presets.replace', { name: pendingName })}
+              </Dialog.Description>
+              <div class="mt-2.5 flex flex-wrap gap-2">
+                <Button
+                  variant="default"
+                  size="sm"
+                  class="min-h-10"
+                  type="button"
+                  onclick={() => pendingId && load(pendingId)}
+                >
+                  <ImageIcon size={15} aria-hidden="true" focusable="false" />
+                  {i18n.t('presets.replaceAction')}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  class="min-h-10"
+                  type="button"
+                  onclick={cancelReplace}
+                >
+                  {i18n.t('presets.cancelAction')}
+                </Button>
+              </div>
+            {:else}
+              <Dialog.Title class="panel-title">
+                <ImageIcon size={16} aria-hidden="true" focusable="false" />
+                {i18n.t('presets.title')}
+              </Dialog.Title>
+              <p class="mt-1.5 block max-w-[40ch] text-[11px] leading-[1.4] text-muted">
+                {i18n.t('presets.dialogNote')}
+              </p>
+            {/if}
+          </div>
+          <Button
+            variant="outline"
+            size="icon"
+            class="size-8 bg-inset text-muted hover:border-rule-strong hover:text-text compact:size-11"
+            type="button"
+            aria-label={i18n.t('presets.close')}
+            onclick={() => (open = false)}
+          >
+            <X size={15} aria-hidden="true" focusable="false" />
+          </Button>
+        </header>
+        <div
+          class="overflow-auto px-4 pt-3.5 pb-4"
+          role="region"
+          aria-label={i18n.t('presets.title')}
+        >
+          {@render tiles('grid-cols-4 compact:grid-cols-2')}
+        </div>
+      </div>
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>

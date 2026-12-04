@@ -11,15 +11,18 @@
     'data-[type=compare]:text-focal data-[type=swap]:text-focal data-[type=write]:text-muted data-[type=pivot]:text-focal data-[type=sorted]:text-accent data-[type=complete]:text-accent';
 </script>
 
-<section class="panel" aria-labelledby="inspector-title">
-  <div class="panel-head">
+<section
+  class="rounded-[var(--radius-md)] border border-rule bg-panel"
+  aria-labelledby="inspector-title"
+>
+  <div class="flex items-center justify-between gap-3 border-b border-rule px-4 py-3">
     <h2 class="panel-title" id="inspector-title">
       <MoveHorizontal size={16} aria-hidden="true" focusable="false" />
       {i18n.t('inspector.marginTitle')}
     </h2>
   </div>
 
-  <div class="panel-body">
+  <div class="p-4">
     <p class="m-0 text-[11px] leading-[1.45] text-muted">
       {i18n.t('inspector.keyNote')}
     </p>

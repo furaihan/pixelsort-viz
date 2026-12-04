@@ -4,6 +4,7 @@
   import { app } from '../stores/appState.svelte';
   import { formatNumber, formatTime } from '../utils/format';
   import { i18n } from '../i18n/index.svelte';
+  import { Label } from '$lib/components/ui/label/index.js';
   import { initialBreakpoint, BREAKPOINTS } from '../utils/breakpoints.svelte';
   import type { TranslationKey } from '../i18n/messages';
 
@@ -50,8 +51,11 @@
   ];
 </script>
 
-<section class="panel" aria-labelledby="stats-title">
-  <div class="panel-head">
+<section
+  class="rounded-[var(--radius-md)] border border-rule bg-panel"
+  aria-labelledby="stats-title"
+>
+  <div class="flex items-center justify-between gap-3 border-b border-rule px-4 py-3">
     <h2 class="panel-title" id="stats-title">
       {i18n.t('stats.tableTitle')}
       {#if app.runNumber > 0}
@@ -82,7 +86,7 @@
         focusable="false"
       />
     </summary>
-    <div class="panel-body">
+    <div class="p-4">
       <table class="w-full border-collapse">
         <caption class="sr-only">{i18n.t('stats.title')}</caption>
         <tbody>
@@ -127,7 +131,7 @@
 
       <div class="mt-2.5 grid grid-cols-3 gap-2.5 border-t border-rule pt-2.5 tight:grid-cols-2">
         <div class="min-w-0">
-          <span class="label">{i18n.t('stats.auxWrites')}</span>
+          <Label>{i18n.t('stats.auxWrites')}</Label>
           <strong
             class="mt-1 block mono text-data-sm {app.counters.auxWrites > 0
               ? 'text-text'
@@ -137,7 +141,7 @@
           </strong>
         </div>
         <div class="min-w-0">
-          <span class="label">{i18n.t('stats.passes')}</span>
+          <Label>{i18n.t('stats.passes')}</Label>
           <strong
             class="mt-1 block mono text-data-sm {app.counters.passes > 0
               ? 'text-text'
@@ -147,7 +151,7 @@
           </strong>
         </div>
         <div class="min-w-0">
-          <span class="label">{i18n.t('stats.maxDepth')}</span>
+          <Label>{i18n.t('stats.maxDepth')}</Label>
           <strong
             class="mt-1 block mono text-data-sm {app.counters.maxDepth > 0
               ? 'text-text'
