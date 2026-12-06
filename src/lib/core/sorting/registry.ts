@@ -10,6 +10,7 @@ import { radixSort } from './algorithms/radixSort';
 import { bucketSort } from './algorithms/bucketSort';
 import { pigeonholeSort } from './algorithms/pigeonholeSort';
 import { pancakeSort } from './algorithms/pancakeSort';
+import { timSort } from './algorithms/timSort';
 import type { AlgorithmCategory, AlgorithmDefinition, AlgorithmId } from './types';
 
 export const ALGORITHMS: Record<AlgorithmId, AlgorithmDefinition> = {
@@ -276,6 +277,28 @@ export const ALGORITHMS: Record<AlgorithmId, AlgorithmDefinition> = {
       ],
     },
     run: pancakeSort,
+  },
+  tim: {
+    metadata: {
+      id: 'tim',
+      name: 'Timsort',
+      category: 'advanced',
+      description:
+        'Finds naturally ordered stretches (runs), extends short ones with binary insertion sort, then merges the runs pairwise while deferring small merges. Uses galloping search when one run repeatedly wins.',
+      bestTime: 'O(n)',
+      averageTime: 'O(n log n)',
+      worstTime: 'O(n log n)',
+      spaceComplexity: 'O(n)',
+      stable: true,
+      inPlace: false,
+      quadratic: false,
+      superlinear: false,
+      notes: [
+        'Best case is linear: already sorted or reverse-sorted input is a single run.',
+        'When one run keeps winning a merge, galloping leaps 1, 3, 7, 15, … elements per check.',
+      ],
+    },
+    run: timSort,
   },
 };
 

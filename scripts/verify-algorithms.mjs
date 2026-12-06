@@ -35,6 +35,7 @@ const ids = [
   'bucket',
   'pigeonhole',
   'pancake',
+  'tim',
 ];
 const results = [];
 

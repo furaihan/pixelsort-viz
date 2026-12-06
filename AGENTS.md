@@ -16,7 +16,7 @@
 
 ## Architecture that changes how you work
 - **Sorting model**: sortable element = its original row-major index. `permutation[position]` is the source element. Sorting the `Uint32Array` ascending restores the image exactly. Algorithms sort by index, not color. Same shuffled permutation is preserved across algorithm switches (fair comparison).
-- **All 12 algorithms are generators** that yield via `SortContext` (`src/lib/core/sorting/instrumentation.ts`). Do not add a new event channel; use `compare`, `compareValue`, `compareValues`, `swap`, `write`, `writeAux`, `readAux`, `countRead`, `countWrite`, `mark`, `pass`, `tick`. `tick()` controls batching.
+- **All 13 algorithms are generators** that yield via `SortContext` (`src/lib/core/sorting/instrumentation.ts`). Do not add a new event channel; use `compare`, `compareValue`, `compareValues`, `swap`, `write`, `writeAux`, `readAux`, `countRead`, `countWrite`, `mark`, `pass`, `tick`. `tick()` controls batching.
 - **Counters are per-event deltas** (`OpDelta` on every `SortVisualEvent`). `totalOps = comparisons + reads + writes`. Swaps are reported separately and never double-added (their reads/writes are already counted). Rendering reads are excluded. A displayed counter must equal the sum of deltas on the displayed event — never accumulate counters only on `done`.
 - **Two playback modes, one worker**:
   - `educational` (step): worker posts up to 512 events/batch, main thread plays one at a time; `step()` inspects a single event.
@@ -37,7 +37,7 @@
 - **Accessibility is a hard rule**: compare/swap/write/pivot/sorted state is never color-only — always pair with word/icon/shape. Focus is 2px accent outline at 2px offset. `prefers-reduced-motion` clamps all motion to 0.01ms. Live regions must not stream during a run.
 
 ## Tests
-- `tests/unit/` is the fast suite: shuffle determinism, grid ceiling division + edge tiles, all 12 algorithms (empty/1/2/sorted/reverse/random, step+sample equivalence, event replay), instrumentation counters + per-event deltas, event application, theme registry completeness + `@theme`/pre-paint drift, workload guardrails + registry flag parity, pass-label localization + EN/ID parity, playback presets, overlay/range geometry, image tiles.
+- `tests/unit/` is the fast suite: shuffle determinism, grid ceiling division + edge tiles, all 13 algorithms (empty/1/2/sorted/reverse/random, step+sample equivalence, event replay), instrumentation counters + per-event deltas, event application, theme registry completeness + `@theme`/pre-paint drift, workload guardrails + registry flag parity, pass-label localization + EN/ID parity, playback presets, overlay/range geometry, image tiles.
 - `bun run check` + `bun run test` is the minimum verification loop. There is no lint script.
 - `scripts/verify-*.mjs` are optional headless-Chrome integration checks (not in the unit suite). They require local Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe` and a running dev server (`bun run dev --host 127.0.0.1` for `5173` scripts; `bun run build && bun run preview` for `verify-production.mjs` on `4173`). Known-stale: `verify-upload`, `verify-state`, `verify-interrupt` predate the current UI — do not trust their failures without checking the app first.
 

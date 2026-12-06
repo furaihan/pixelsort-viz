@@ -401,6 +401,11 @@ export const EN = {
   'pass.distributeHoles': 'Distribute into {count} pigeonholes',
   'pass.gatherHoles': 'Gather pigeonholes back into the image',
   'pass.pancake': 'Pancake prefix · end {end}',
+  'pass.timFindRun': 'Find natural run · start {start}',
+  'pass.timReverseRun': 'Reverse descending run {start}–{end}',
+  'pass.timSortRun': 'Insertion-sort run {start}–{end}',
+  'pass.timOrderedRuns': 'Runs already in order · skipped {start}–{end}',
+  'pass.timGalloping': 'Galloping · leaps of 1, 3, 7, 15, …',
   'canvas.key': 'KEY',
   'canvas.aux': 'AUX',
   'canvas.write': 'W',
@@ -481,6 +486,13 @@ export const EN = {
     'Non-comparison sort. Here N = n because the keys are exactly 0..n−1, so every hole holds exactly one tile.',
   'algorithm.pigeonhole.note2':
     'Each tile is moved twice: into its hole, then out to its final slot. Counting Sort stores counts and computes destinations instead.',
+  'algorithm.tim.name': 'Timsort',
+  'algorithm.tim.description':
+    'Finds naturally ordered stretches (runs), extends short ones with binary insertion sort, then merges the runs pairwise while deferring small merges. Uses galloping search when one run repeatedly wins.',
+  'algorithm.tim.note1':
+    'Best case is linear: already sorted or reverse-sorted input is a single run.',
+  'algorithm.tim.note2':
+    'When one run keeps winning a merge, galloping leaps 1, 3, 7, 15, … elements per check.',
   'algorithm.complexity.dependsGap': 'Depends on gap sequence',
   'algorithm.complexity.nEarlyExit': 'O(n) with early exit',
   'algorithm.complexity.nkUniform': 'O(n + k) average under uniform distribution',
@@ -915,6 +927,11 @@ export const ID: Record<TranslationKey, string> = {
   'pass.distributeHoles': 'Sebarkan ke {count} lubang merpati',
   'pass.gatherHoles': 'Kumpulkan lubang merpati balik ke gambar',
   'pass.pancake': 'Pancake prefix · akhir {end}',
+  'pass.timFindRun': 'Cari run alami · mulai {start}',
+  'pass.timReverseRun': 'Balik run menurun {start}–{end}',
+  'pass.timSortRun': 'Urutkan run pakai sisip biner {start}–{end}',
+  'pass.timOrderedRuns': 'Run sudah urut · lewati {start}–{end}',
+  'pass.timGalloping': 'Galloping · lompatan 1, 3, 7, 15, …',
   'canvas.key': 'KUNCI',
   'canvas.aux': 'BANTU',
   'canvas.write': 'T',
@@ -997,6 +1014,13 @@ export const ID: Record<TranslationKey, string> = {
     'Sort tanpa perbandingan. Di sini N = n karena kuncinya pas 0..n−1, jadi tiap lubang isinya tepat satu ubin.',
   'algorithm.pigeonhole.note2':
     'Tiap ubin dipindahkan dua kali: masuk ke lubangnya, lalu keluar ke slot terakhirnya. Counting Sort menyimpan hitungan dan menghitung posisi tujuannya.',
+  'algorithm.tim.name': 'Timsort',
+  'algorithm.tim.description':
+    'Mencari rangkaian alami yang sudah terurut (run), memanjangkan run pendek pakai binary insertion sort, lalu menggabungkan run berpasangan sambil menunda penggabungan kecil. Pakai pencarian galloping waktu satu run terus menang.',
+  'algorithm.tim.note1':
+    'Kasus terbaiknya linear: input yang sudah terurut atau terbalik cuma jadi satu run.',
+  'algorithm.tim.note2':
+    'Waktu satu run terus menang di penggabungan, galloping melompati 1, 3, 7, 15, … elemen tiap cek.',
   'algorithm.complexity.dependsGap': 'Tergantung urutan gap',
   'algorithm.complexity.nEarlyExit': 'O(n) dengan berhenti awal',
   'algorithm.complexity.nkUniform': 'O(n + k) rata-rata kalau distribusi seragam',

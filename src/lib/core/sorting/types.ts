@@ -10,7 +10,8 @@ export type AlgorithmId =
   | 'radix'
   | 'bucket'
   | 'pigeonhole'
-  | 'pancake';
+  | 'pancake'
+  | 'tim';
 
 export type AlgorithmCategory = 'beginner' | 'intermediate' | 'advanced';
 

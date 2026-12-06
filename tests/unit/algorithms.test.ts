@@ -239,3 +239,110 @@ describe('instrumentation regressions', () => {
     expect(events.some((event) => 'auxKind' in event && event.auxKind === 'counts')).toBe(false);
   });
 });
+
+describe('timsort contract', () => {
+  it('finishes already-sorted input in a single pass with n-1 comparisons and zero writes', () => {
+    const n = 50;
+    const { permutation, counters } = run('tim', identityPermutation(n));
+    expect(isSorted(permutation)).toBe(true);
+    expect(counters.comparisons).toBe(n - 1);
+    expect(counters.writes).toBe(0);
+    expect(counters.auxWrites).toBe(0);
+    expect(counters.passes).toBe(1);
+  });
+
+  it('reverses strictly descending input in a single run without auxiliary writes', () => {
+    const n = 50;
+    const { permutation, counters } = run('tim', reversePermutation(n));
+    expect(isSorted(permutation)).toBe(true);
+    expect(counters.comparisons).toBe(n - 1);
+    expect(counters.swaps).toBe(Math.floor(n / 2));
+    expect(counters.writes).toBe(n);
+    expect(counters.auxWrites).toBe(0);
+    expect(counters.passes).toBe(2);
+  });
+
+  it('triggers galloping mode and ordered-run skip without excessive comparisons', () => {
+    // Disjoint blocks [50..99, 0..49]: run scanning itself takes n-1 comparisons,
+    // and Timsort finishes the merge with far fewer comparisons than Merge Sort.
+    const n = 200;
+    const half = n / 2;
+    const disjoint = new Uint32Array(n);
+    for (let i = 0; i < half; i += 1) disjoint[i] = half + i;
+    for (let i = half; i < n; i += 1) disjoint[i] = i - half;
+
+    const timDisjoint = run('tim', disjoint);
+    const mergeDisjoint = run('merge', disjoint);
+    expect(isSorted(timDisjoint.permutation)).toBe(true);
+    expect(isPermutation(timDisjoint.permutation)).toBe(true);
+    expect(timDisjoint.counters.comparisons).toBeLessThan(mergeDisjoint.counters.comparisons / 2);
+
+    // Partially overlapping runs survive the pre-merge trim and enter mergeLo/mergeHi galloping.
+    const overlap = new Uint32Array(120);
+    // Run 1 (0..59): [0, 2..59, 118] -> strictly ascending
+    overlap[0] = 0;
+    for (let i = 1; i < 59; i += 1) overlap[i] = i + 1;
+    overlap[59] = 118;
+    // Run 2 (60..119): [1, 60..117, 119] -> strictly ascending
+    overlap[60] = 1;
+    for (let i = 61; i < 119; i += 1) overlap[i] = i - 1;
+    overlap[119] = 119;
+
+    const gallopRun = run('tim', overlap);
+    expect(isSorted(gallopRun.permutation)).toBe(true);
+    expect(
+      gallopRun.events.some((event) => event.type === 'pass' && event.key === 'pass.timGalloping'),
+    ).toBe(true);
+    expect(gallopRun.counters.comparisons).toBeLessThan(overlap.length * 2);
+
+    // A short inverted pair followed by sorted elements creates two runs already in order,
+    // exercising the pre-merge pass.timOrderedRuns shortcut.
+    const orderedRuns = identityPermutation(100);
+    orderedRuns[0] = 1;
+    orderedRuns[1] = 0;
+    const orderedRun = run('tim', orderedRuns);
+    expect(isSorted(orderedRun.permutation)).toBe(true);
+    expect(
+      orderedRun.events.some(
+        (event) => event.type === 'pass' && event.key === 'pass.timOrderedRuns',
+      ),
+    ).toBe(true);
+  });
+
+  it('yields within bounded batch sizes across all loops in step mode', () => {
+    const batchSize = 512;
+    const context = new SortContext(fisherYates(200, 99), {
+      mode: 'step',
+      batchSize,
+      sampleIntervalMs: 1000,
+      now: () => 0,
+    });
+    const generator = ALGORITHMS.tim.run(context);
+    let maxEventsPerYield = 0;
+    let result = generator.next();
+    while (!result.done) {
+      const batch = context.takeEvents();
+      if (batch.length > maxEventsPerYield) maxEventsPerYield = batch.length;
+      result = generator.next();
+    }
+    const tail = context.takeEvents();
+    if (tail.length > maxEventsPerYield) maxEventsPerYield = tail.length;
+    expect(isSorted(context.a)).toBe(true);
+    expect(maxEventsPerYield).toBeLessThanOrEqual(batchSize + 16);
+  });
+
+  it('sorts every size across the MIN_MERGE boundary and larger merge/gallop sizes', () => {
+    for (let size = 1; size <= 200; size += 1) {
+      const input = fisherYates(size, 5000 + size);
+      const { permutation } = run('tim', input);
+      expect(isSorted(permutation), `size ${size} sorted`).toBe(true);
+      expect(isPermutation(permutation), `size ${size} permutation`).toBe(true);
+    }
+    for (const size of [257, 1000, 4096]) {
+      const input = fisherYates(size, 9000 + size);
+      const { permutation } = run('tim', input);
+      expect(isSorted(permutation), `size ${size} sorted`).toBe(true);
+      expect(isPermutation(permutation), `size ${size} permutation`).toBe(true);
+    }
+  });
+});

@@ -10,7 +10,7 @@ The image is the data structure. The algorithm is the process. Live image recons
 - Divide the image into individual pixels or 8×8, 16×16, 32×32, 64×64, or 128×128 blocks.
 - See the exact grid dimensions and sortable element count before a run.
 - Shuffle with Fisher–Yates and keep the same shuffled permutation across algorithms.
-- Run Bubble, Selection, Insertion, Merge, Quick, Shell, Heap, Counting, Radix, Bucket, Pigeonhole, or Pancake Sort.
+- Run Bubble, Selection, Insertion, Merge, Quick, Shell, Heap, Counting, Radix, Bucket, Pigeonhole, Pancake, or Timsort.
 - Watch the image rearrange on a Canvas 2D notebook sheet with compare, swap, write, pivot, and sorted highlights.
 - Toggle an original-image ghost overlay to see the target arrangement behind the live one.
 - Read exact comparisons, swaps, writes, reads, total operations, active compute time, auxiliary writes, passes, and recursion depth.
@@ -147,7 +147,7 @@ The unit suite covers:
 
 - Fisher–Yates permutation validity, determinism, and edge cases.
 - Ceiling-division grid math and partial edge tiles.
-- All twelve algorithms on empty, single, two-element, random, sorted, and reverse-sorted inputs.
+- All thirteen algorithms on empty, single, two-element, random, sorted, and reverse-sorted inputs.
 - Step/sample mode equivalence and event-stream replay.
 - Instrumentation counters and per-event deltas.
 - Event application to the working permutation.
@@ -179,6 +179,14 @@ Two conventions worth knowing: overlapping utilities of the same property resolv
 4. Run `bun run test` and `bun run check`.
 
 The header dropdown, persistence, CSS variables, and canvas palette derive from the registry. The theme test enforces token completeness, canvas palette derivation, the `@theme` fallback, and the pre-paint map.
+
+### Adding an algorithm
+
+1. Add the generator in `src/lib/core/sorting/algorithms/` using `SortContext` for every read, write, swap, compare, pass, mark, and `tick()`.
+2. Add its id to `AlgorithmId` in `src/lib/core/sorting/types.ts` and register its metadata and runner in `ALGORITHMS` in `src/lib/core/sorting/registry.ts`.
+3. Add `algorithm.<id>.name`, `description`, `note1`, `note2`, and any new `pass.*` keys (with matching `{param}` placeholders) to both `EN` and `ID` in `src/lib/i18n/messages.ts`.
+4. Add targeted contract tests in `tests/unit/algorithms.test.ts` and include the id in `scripts/verify-algorithms.mjs`.
+5. Update algorithm counts/lists in `README.md`, `PRODUCT.md`, and `AGENTS.md`, then run `bun run check` and `bun run test`.
 
 ## Known limitations and post-MVP work
 
